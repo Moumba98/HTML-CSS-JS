@@ -1,0 +1,28 @@
+const STORAGE_KEY = 'my_tasks';
+
+
+
+export function getTasks() {
+    const tasks = localStorage.getItem(STORAGE_KEY);
+    return tasks ? JSON.parse(tasks) : [];
+}
+
+
+export function saveTasks(tasks) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+}
+
+export function createTaskElement(text, onDelete) {
+    const li = document.createElement('li');
+    li.innerHTML = `
+        <span>${text}</span>
+        <button class="delete-btn">Supprimer</button>
+    `;
+    
+    li.querySelector('.delete-btn').addEventListener('click', () => {
+        li.remove();
+        onDelete(text);
+    });
+    
+    return li;
+}
